@@ -1,0 +1,6 @@
+--empty=1
+--indent=4
+--
+**/*.rst
+**/.gitignore
+**/Makefile
