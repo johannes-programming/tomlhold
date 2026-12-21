@@ -18,7 +18,7 @@ def gendict(
     x: abc.Hashable
     y: Any
     for x, y in dict(data).items():
-        yield str(x), getvalue(y, dump=dump)
+        yield getstr(x), getvalue(y, dump=dump)
 
 
 def genlist(
