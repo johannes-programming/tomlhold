@@ -61,6 +61,12 @@ This ``classmethod`` loads data from a string and creates a new instance from it
 
 This subclass of ``datahold.HoldList[Any]`` represents TOML arrays.
 
+Testing
+-------
+
+This project may be tested through its ``unittest`` scripts inside of its ``tests/`` directory.
+They in turn can be run by ``run_tests.py``.
+
 License
 -------
 
