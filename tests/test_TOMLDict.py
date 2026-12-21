@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 __all__: list[str] = ["TestTOMLDict"]
+
 import io
 import math
 import os
@@ -57,6 +58,10 @@ class TestTOMLDict(unittest.TestCase):
         dt: datetime
         holder: TOMLDict
         time_: time
+
+        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
+        date_ = date(2026, 6, 13)
+        time_ = time(12, 30, 15, 123456, tzinfo=UTC)
         data = {
             "string": "value",
             "bool": True,
@@ -67,10 +72,6 @@ class TestTOMLDict(unittest.TestCase):
             "time": time_,
             "none": None,
         }
-        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
-        date_ = date(2026, 6, 13)
-        time_ = time(12, 30, 15, 123456, tzinfo=UTC)
-
         holder = TOMLDict(data)
 
         self.assertEqual(holder.data["string"], "value")
@@ -151,6 +152,13 @@ class TestTOMLDict(unittest.TestCase):
 
         self.assertEqual(loaded.data["name"], "file")
         self.assertEqual(loaded.data["values"].data, (3, 4))
+
+    def test_no_params(self: Self, /) -> None:
+        """Test TOMLDict without params."""
+        holder: TOMLDict
+        holder = TOMLDict()
+        self.assertEqual(dict(holder), dict())
+        self.assertEqual(holder, TOMLDict(()))
 
 
 if __name__ == "__main__":

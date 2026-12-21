@@ -11,9 +11,7 @@ from typing import TYPE_CHECKING, Any, Self
 
 import datahold
 import tomli_w
-from datahold.typing.SupportsKeysAndGetitem import SupportsKeysAndGetitem
 from frozendict import frozendict
-from typing_extensions import TypeAliasType
 
 from .._utils.funcs import gendict
 
@@ -21,11 +19,13 @@ if TYPE_CHECKING:
     import io
     from collections import abc
 
+    from datahold.typing.SupportsKeysAndGetitem import SupportsKeysAndGetitem
+    from typing_extensions import TypeAliasType
 
-Data = TypeAliasType(
-    "Data",
-    SupportsKeysAndGetitem[object, Any] | abc.Iterable[tuple[object, Any]],
-)
+    Data = TypeAliasType(
+        "Data",
+        SupportsKeysAndGetitem[object, Any] | abc.Iterable[tuple[object, Any]],
+    )
 
 
 class TOMLDict(datahold.HoldDict[str, Any]):
@@ -79,3 +79,14 @@ class TOMLDict(datahold.HoldDict[str, Any]):
     def loads(cls: type[Self], string: str, /) -> Self:
         """Load data from a string."""
         return cls(tomllib.loads(string, parse_float=Decimal))
+
+    def setdefault(self: Self, key: object, default: Any = None, /) -> Any:
+        """Set default."""
+        x: str
+        x = str(key)
+        try:
+            return self[x]
+        except KeyError:
+            pass
+        self[x] = default
+        return self[x]

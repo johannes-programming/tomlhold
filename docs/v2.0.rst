@@ -21,10 +21,16 @@ The typing conforms strictly to ``mypy``.
 Features
 --------
 
-``class tomlhold.TOMLDict(data: SupportsKeysAndGetitem[object, Any] | Iterable[tuple[object, Any]], /)``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+``class tomlhold.TOMLDict(data: SupportsKeysAndGetitem[object, Any] | Iterable[tuple[object, Any]] = (), /)``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This subclass of ``datahold.HoldDict[str, Any]`` represents TOML tables.
+
+``data: frozendict[str, Any]``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This property represents the ``TOMLDict``.
+
 
 ``dump(stream: Any, /, **kwargs: Any) -> None``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -60,6 +66,15 @@ This ``classmethod`` loads data from a string and creates a new instance from it
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 This subclass of ``datahold.HoldList[Any]`` represents TOML arrays.
+
+``data: tuple[Any, ...]``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Testing
+-------
+
+This project may be tested through its ``unittest`` scripts inside of its ``tests/`` directory.
+They in turn can be run by ``run_tests.py``.
 
 License
 -------
