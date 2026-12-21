@@ -6,9 +6,30 @@ __all__: list[str] = ["gendict", "genlist", "getvalue"]
 
 import operator
 from collections import abc
-from datetime import date, datetime, time
+from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import Any
+
+
+def getdatetime(value: datetime, /) -> datetime:
+    """Return a plain datetime, converting sub-minute offsets to UTC."""
+    offset: timedelta | None
+    result: datetime
+    result = datetime.combine(value.date(), value.timetz())
+    offset = result.utcoffset()
+    if offset is not None and offset % timedelta(minutes=1):
+        result = result.astimezone(UTC)
+    return datetime(
+        year=result.year,
+        month=result.month,
+        day=result.day,
+        hour=result.hour,
+        minute=result.minute,
+        second=result.second,
+        microsecond=result.microsecond,
+        tzinfo=result.tzinfo,
+        fold=result.fold,
+    )
 
 
 def gendict(
@@ -32,6 +53,7 @@ def genlist(
 
 def getvalue(value: Any, /, *, dump: bool = False) -> Any:
     """Return a TOML value."""
+    str_ans: str
     if value is None:
         return Decimal("nan")
     if isinstance(value, abc.Mapping):
@@ -45,7 +67,9 @@ def getvalue(value: Any, /, *, dump: bool = False) -> Any:
 
         return TOMLDict(value)
     if isinstance(value, str):
-        return str(value)
+        str_ans = str(value)
+        str_ans.encode("utf-8")
+        return str_ans
     if isinstance(value, abc.Sequence):
         if dump:
             return list(genlist(value, dump=dump))
@@ -57,17 +81,7 @@ def getvalue(value: Any, /, *, dump: bool = False) -> Any:
     if isinstance(value, int):
         return operator.index(value)
     if isinstance(value, datetime):
-        return datetime(
-            year=value.year,
-            month=value.month,
-            day=value.day,
-            hour=value.hour,
-            minute=value.minute,
-            second=value.second,
-            microsecond=value.microsecond,
-            tzinfo=value.tzinfo,
-            fold=value.fold,
-        )
+        return getdatetime(value)
     if isinstance(value, date):
         return date(
             year=value.year,
@@ -80,7 +94,5 @@ def getvalue(value: Any, /, *, dump: bool = False) -> Any:
             minute=value.minute,
             second=value.second,
             microsecond=value.microsecond,
-            tzinfo=value.tzinfo,
-            fold=value.fold,
         )
     return Decimal(value)
