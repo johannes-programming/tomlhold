@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-__all__: list[str] = ["main", "run"]
+__all__: list[str] = ["main", "test"]
 
 import sys
 import unittest
@@ -10,10 +10,10 @@ import unittest
 
 def main() -> int:
     """Exit with the test-suite status."""
-    return int(not run().wasSuccessful())
+    return int(not test().wasSuccessful())
 
 
-def run() -> unittest.TextTestResult:
+def test() -> unittest.TextTestResult:
     """Run the discovered unit tests."""
     loader: unittest.TestLoader
     runner: unittest.TextTestRunner

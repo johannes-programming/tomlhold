@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 __all__: list[str] = ["TestTOMLDict"]
+
 import io
 import math
 import os
@@ -151,6 +152,13 @@ class TestTOMLDict(unittest.TestCase):
 
         self.assertEqual(loaded.data["name"], "file")
         self.assertEqual(loaded.data["values"].data, (3, 4))
+
+    def test_no_params(self: Self, /) -> None:
+        """Test TOMLDict without params."""
+        holder: TOMLDict
+        holder = TOMLDict()
+        self.assertEqual(dict(holder), dict())
+        self.assertEqual(holder, TOMLDict(()))
 
 
 if __name__ == "__main__":
