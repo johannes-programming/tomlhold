@@ -60,7 +60,6 @@ def getstr(value: object, /) -> str:
 
 def getvalue(value: Any, /, *, dump: bool = False) -> Any:
     """Return a TOML value."""
-    str_ans: str
     if value is None:
         return Decimal("nan")
     if isinstance(value, abc.Mapping):
