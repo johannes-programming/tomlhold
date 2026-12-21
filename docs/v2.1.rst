@@ -28,7 +28,7 @@ This subclass of ``datahold.HoldDict[str, Any]`` represents TOML tables.
 
 .. container:: versionchanged
 
-    **Changed in version 2.1:** ``TOMLDict`` know supports a call without parameters.
+    **Changed in version 2.1:** ``TOMLDict`` now supports a call without parameters.
 
 ``data: frozendict[str, Any]``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
