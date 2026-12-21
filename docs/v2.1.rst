@@ -74,6 +74,13 @@ This ``classmethod`` loads data from a string and creates a new instance from it
 
 This subclass of ``datahold.HoldList[Any]`` represents TOML arrays.
 
+``data: tuple[Any, ...]``
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. container:: versionchanged
+
+    **Changed in version 2.1:** All prohibitted keys and values are now rejected or silently converted.
+
 Testing
 -------
 
