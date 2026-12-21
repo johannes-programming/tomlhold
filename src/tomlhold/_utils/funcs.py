@@ -5,7 +5,7 @@ from __future__ import annotations
 __all__: list[str] = ["gendict", "genlist", "getvalue"]
 
 import operator
-from collections.abc import Generator, Hashable, Iterable, Mapping, Sequence
+from collections import abc
 from datetime import date, datetime, time
 from decimal import Decimal
 from typing import Any
@@ -13,28 +13,28 @@ from typing import Any
 
 def gendict(
     data: Any, /, *, dump: bool = False
-) -> Generator[tuple[str, Any], None, None]:
-    "Generate string-keyed items from mapping data for TOML."
-    x: Hashable
+) -> abc.Generator[tuple[str, Any], None, None]:
+    """Generate string-keyed items from mapping data for TOML."""
+    x: abc.Hashable
     y: Any
     for x, y in dict(data).items():
         yield str(x), getvalue(y, dump=dump)
 
 
 def genlist(
-    data: Iterable[Any], /, *, dump: bool = False
-) -> Generator[Any, None, None]:
-    "Generate processed items from iterable data for TOML."
+    data: abc.Iterable[Any], /, *, dump: bool = False
+) -> abc.Generator[Any, None, None]:
+    """Generate processed items from iterable data for TOML."""
     x: Any
     for x in data:
         yield getvalue(x, dump=dump)
 
 
 def getvalue(value: Any, /, *, dump: bool = False) -> Any:
-    "Return a TOML value."
+    """Return a TOML value."""
     if value is None:
         return Decimal("nan")
-    if isinstance(value, Mapping):
+    if isinstance(value, abc.Mapping):
         if dump:
             return dict(gendict(value, dump=dump))
         # The style guide prefers all imports at the top level of modules.
@@ -46,7 +46,7 @@ def getvalue(value: Any, /, *, dump: bool = False) -> Any:
         return TOMLDict(value)
     if isinstance(value, str):
         return str(value)
-    if isinstance(value, Sequence):
+    if isinstance(value, abc.Sequence):
         if dump:
             return list(genlist(value, dump=dump))
         from ..core.TOMLList import TOMLList
