@@ -4,7 +4,7 @@ import io
 import math
 import tempfile
 import unittest
-from datetime import date, datetime, time, timezone
+from datetime import UTC, date, datetime, time
 
 from tomlhold import TOMLDict, TOMLList
 
@@ -42,9 +42,9 @@ class TestTOMLDict(unittest.TestCase):
         self.assertEqual(holder.data["string"], "abc")
 
     def test_supported_scalar_values_are_preserved(self) -> None:
-        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=timezone.utc)
+        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
         d = date(2026, 6, 13)
-        t = time(12, 30, 15, 123456, tzinfo=timezone.utc)
+        t = time(12, 30, 15, 123456, tzinfo=UTC)
 
         holder = TOMLDict(
             {

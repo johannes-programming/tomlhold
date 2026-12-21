@@ -91,9 +91,7 @@ class TOMLDict(datahold.HoldDict[str, Any]):
     @data.setter
     def data(
         self: Self,
-        value: (
-            SupportsKeysAndGetitem[object, Any] | Iterable[tuple[object, Any]]
-        ),
+        value: (SupportsKeysAndGetitem[object, Any] | Iterable[tuple[object, Any]]),
     ) -> None:
         self._data = frozendict(gendict(value, dump=False))
 
