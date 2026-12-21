@@ -90,7 +90,7 @@ class TOMLDict(datahold.HoldDict[str, Any]):
             return self[x]
         except KeyError:
             pass
-        data = self.data
+        data = dict(self)
         data[x] = default
         self.data = data
         return self[x]
