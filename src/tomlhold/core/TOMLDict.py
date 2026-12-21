@@ -79,3 +79,14 @@ class TOMLDict(datahold.HoldDict[str, Any]):
     def loads(cls: type[Self], string: str, /) -> Self:
         """Load data from a string."""
         return cls(tomllib.loads(string, parse_float=Decimal))
+
+    def setdefault(self: Self, key: object, default: Any = None, /) -> Any:
+        """Set default."""
+        x: str
+        x = str(key)
+        try:
+            return self[x]
+        except KeyError:
+            pass
+        self[x] = default
+        return self[x]
