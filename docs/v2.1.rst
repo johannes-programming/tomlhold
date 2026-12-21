@@ -65,6 +65,13 @@ This ``classmethod`` loads data from a file and creates a new instance from it.
 
 This ``classmethod`` loads data from a string and creates a new instance from it.
 
+``setdefault(key: Hashable, default: Any = None, /) -> Any``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. container:: versionchanged
+
+    **Changed in version 2.1:** If ``key`` was absent then ``setdefault`` now returns ``default`` after conversion.
+
 ``class tomlhold.TOMLList(data: Iterable[Any] = (), /)``
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
