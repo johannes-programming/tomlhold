@@ -52,6 +52,13 @@ class TestTOMLList(unittest.TestCase):
         self.assertIsInstance(holder.data[0], TOMLDict)
         self.assertEqual(holder.data[0].data["nested"], "yes")
 
+    def test_slotting(self: Self, /) -> None:
+        """Test slotting."""
+        holder: TOMLList
+        holder = TOMLList()
+        with self.assertRaises(Exception):
+            holder.foo = 42  # type: ignore[attr-defined]
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,7 @@ __all__: list[str] = ["TOMLDict"]
 
 import io
 import tomllib
+from collections import abc
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any, Self
 
@@ -17,7 +18,6 @@ from .._utils.funcs import gendict
 
 if TYPE_CHECKING:
     import io
-    from collections import abc
 
     from datahold.typing.SupportsKeysAndGetitem import SupportsKeysAndGetitem
     from typing_extensions import TypeAliasType
@@ -28,8 +28,16 @@ if TYPE_CHECKING:
     )
 
 
-class TOMLDict(datahold.HoldDict[str, Any]):
+class BaseTOMLDict(datahold.BaseHoldDict[abc.Hashable, Any]):
     """Represent TOML table."""
+
+    __slots__ = ()
+
+
+class TOMLDict(datahold.HoldDict[str, Any], BaseTOMLDict):
+    """Represent TOML table."""
+
+    __slots__ = ()
 
     @property
     def data(self: Self, /) -> frozendict[str, Any]:
@@ -79,3 +87,14 @@ class TOMLDict(datahold.HoldDict[str, Any]):
     def loads(cls: type[Self], string: str, /) -> Self:
         """Load data from a string."""
         return cls(tomllib.loads(string, parse_float=Decimal))
+
+    def setdefault(self: Self, key: object, default: Any = None, /) -> Any:
+        """Set default."""
+        x: str
+        x = str(key)
+        try:
+            return self[x]
+        except KeyError:
+            pass
+        self[x] = default
+        return self[x]

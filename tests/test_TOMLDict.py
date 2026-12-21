@@ -160,6 +160,13 @@ class TestTOMLDict(unittest.TestCase):
         self.assertEqual(dict(holder), dict())
         self.assertEqual(holder, TOMLDict(()))
 
+    def test_slotting(self: Self, /) -> None:
+        """Test slotting."""
+        holder: TOMLDict
+        holder = TOMLDict()
+        with self.assertRaises(Exception):
+            holder.foo = 42  # type: ignore[attr-defined]
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,9 @@ if TYPE_CHECKING:
 
 
 class TOMLList(datahold.HoldList[Any]):
-    """Represent TOML table."""
+    """Represent TOML array."""
+
+    __slots__ = ()
 
     @property
     def data(self: Self, /) -> tuple[Any, ...]:
