@@ -7,7 +7,7 @@ __all__: list[str] = ["TOMLDict"]
 import io
 import tomllib
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any, Self, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Self, TypeVar
 
 import datahold
 import tomli_w

@@ -30,6 +30,15 @@ This subclass of ``datahold.HoldDict[str, Any]`` represents TOML tables.
 
     **Changed in version 2.1:** ``TOMLDict`` know supports a call without parameters.
 
+``data: frozendict[str, Any]``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+This property represents the ``TOMLDict``.
+
+.. container:: versionchanged
+
+    **Changed in version 2.1:** All prohibitted keys and values are now rejected or silently converted.
+
 ``dump(stream: Any, /, **kwargs: Any) -> None``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
