@@ -57,6 +57,10 @@ class TestTOMLDict(unittest.TestCase):
         dt: datetime
         holder: TOMLDict
         time_: time
+
+        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
+        date_ = date(2026, 6, 13)
+        time_ = time(12, 30, 15, 123456, tzinfo=UTC)
         data = {
             "string": "value",
             "bool": True,
@@ -67,10 +71,6 @@ class TestTOMLDict(unittest.TestCase):
             "time": time_,
             "none": None,
         }
-        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
-        date_ = date(2026, 6, 13)
-        time_ = time(12, 30, 15, 123456, tzinfo=UTC)
-
         holder = TOMLDict(data)
 
         self.assertEqual(holder.data["string"], "value")
