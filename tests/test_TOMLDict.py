@@ -8,17 +8,17 @@ import math
 import os
 import tempfile
 import unittest
-from datetime import date, datetime, time, timezone
-from typing import Any
+from datetime import UTC, date, datetime, time
+from typing import Any, Self
 
 from tomlhold import TOMLDict, TOMLList
 
 
 class TestTOMLDict(unittest.TestCase):
-    "Test the TOMLDict class and its TOML data handling behavior."
+    """Test the TOMLDict class and its TOML data handling behavior."""
 
-    def test_keys_are_converted_to_strings(self) -> None:
-        "Test that keys are converted to strings."
+    def test_keys_are_converted_to_strings(self: Self, /) -> None:
+        """Test that keys are converted to strings."""
         holder: TOMLDict
         holder = TOMLDict({1: "one", "two": 2})  # type: ignore[arg-type]
 
@@ -27,16 +27,16 @@ class TestTOMLDict(unittest.TestCase):
         self.assertEqual(holder.data["1"], "one")
         self.assertEqual(holder.data["two"], 2)
 
-    def test_nested_mappings_and_sequences_are_wrapped(self) -> None:
-        "Test that nested mappings and sequences are wrapped in holders."
+    def test_nested_mappings_and_sequences_are_wrapped(self: Self, /) -> None:
+        """Test that nested mappings and sequences are wrapped in holders."""
+        data: dict[str, Any]
         holder: TOMLDict
-        holder = TOMLDict(
-            {
-                "table": {"answer": 42},
-                "array": ["a", "b", {"nested": True}],
-                "string": "abc",
-            }
-        )
+        data = {
+            "table": {"answer": 42},
+            "array": ["a", "b", {"nested": True}],
+            "string": "abc",
+        }
+        holder = TOMLDict(data)
 
         self.assertIsInstance(holder.data["table"], TOMLDict)
         self.assertEqual(holder.data["table"].data["answer"], 42)
@@ -50,49 +50,49 @@ class TestTOMLDict(unittest.TestCase):
         # Strings are sequences in Python, but should remain strings.
         self.assertEqual(holder.data["string"], "abc")
 
-    def test_supported_scalar_values_are_preserved(self) -> None:
-        "Test that supported scalar values are preserved."
+    def test_supported_scalar_values_are_preserved(self: Self, /) -> None:
+        """Test that supported scalar values are preserved."""
+        data: dict[str, Any]
+        date_: date
         dt: datetime
-        d: date
-        t: time
         holder: TOMLDict
-        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=timezone.utc)
-        d = date(2026, 6, 13)
-        t = time(12, 30, 15, 123456, tzinfo=timezone.utc)
+        time_: time
+        data = {
+            "string": "value",
+            "bool": True,
+            "int": 123,
+            "float": 1.5,
+            "datetime": dt,
+            "date": date_,
+            "time": time_,
+            "none": None,
+        }
+        dt = datetime(2026, 6, 13, 12, 30, 15, 123456, tzinfo=UTC)
+        date_ = date(2026, 6, 13)
+        time_ = time(12, 30, 15, 123456, tzinfo=UTC)
 
-        holder = TOMLDict(
-            {
-                "string": "value",
-                "bool": True,
-                "int": 123,
-                "float": 1.5,
-                "datetime": dt,
-                "date": d,
-                "time": t,
-                "none": None,
-            }
-        )
+        holder = TOMLDict(data)
 
         self.assertEqual(holder.data["string"], "value")
         self.assertIs(holder.data["bool"], True)
         self.assertEqual(holder.data["int"], 123)
         self.assertEqual(holder.data["float"], 1.5)
         self.assertEqual(holder.data["datetime"], dt)
-        self.assertEqual(holder.data["date"], d)
-        self.assertEqual(holder.data["time"], t)
+        self.assertEqual(holder.data["date"], date_)
+        self.assertEqual(holder.data["time"], time_)
         self.assertTrue(math.isnan(holder.data["none"]))
 
-    def test_invalid_value_type_raises_type_error(self) -> None:
-        "Test that invalid value type raises type error."
+    def test_invalid_value_type_raises_type_error(self: Self, /) -> None:
+        """Test that invalid value type raises type error."""
 
         class Unsupported:
-            "Unsupported dummy class used to test type validation error."
+            """Unsupported dummy class used to test type validation error."""
 
         with self.assertRaises(TypeError):
             TOMLDict({"bad": Unsupported()})
 
-    def test_data_assignment_rebuilds_holder_data(self) -> None:
-        "Test that data assignment rebuilds holder data."
+    def test_data_assignment_rebuilds_holder_data(self: Self, /) -> None:
+        """Test that data assignment rebuilds holder data."""
         holder: TOMLDict
         holder = TOMLDict({"old": 1})
         holder.data = {"new": [1, 2, 3]}
@@ -101,18 +101,18 @@ class TestTOMLDict(unittest.TestCase):
         self.assertIsInstance(holder.data["new"], TOMLList)
         self.assertEqual(holder.data["new"].data, (1, 2, 3))
 
-    def test_dumps_and_loads_round_trip(self) -> None:
-        "Test dumps and loads round trip."
-        original: TOMLDict
+    def test_dumps_and_loads_round_trip(self: Self, /) -> None:
+        """Test dumps and loads round trip."""
+        data: dict[str, Any]
         dumped: str
         loaded: TOMLDict
-        original = TOMLDict(
-            {
-                "project": {"name": "tomlhold", "version": "2.0.0"},
-                "numbers": [1, 2, 3],
-                "enabled": True,
-            }
-        )
+        original: TOMLDict
+        data = {
+            "project": {"name": "tomlhold", "version": "2.0.0"},
+            "numbers": [1, 2, 3],
+            "enabled": True,
+        }
+        original = TOMLDict(data)
 
         dumped = original.dumps()
         loaded = TOMLDict.loads(dumped)
@@ -123,8 +123,8 @@ class TestTOMLDict(unittest.TestCase):
         self.assertEqual(loaded.data["numbers"].data, (1, 2, 3))
         self.assertIs(loaded.data["enabled"], True)
 
-    def test_dump_and_load_byte_stream_round_trip(self) -> None:
-        "Test dump and load byte stream round trip."
+    def test_dump_and_load_byte_stream_round_trip(self: Self, /) -> None:
+        """Test dump and load byte stream round trip."""
         loaded: TOMLDict
         original: TOMLDict
         stream: io.BytesIO
@@ -136,12 +136,12 @@ class TestTOMLDict(unittest.TestCase):
         self.assertEqual(loaded.data["name"], "stream")
         self.assertEqual(loaded.data["values"].data, (1, 2))
 
-    def test_dumpintofile_and_loadfromfile_round_trip(self) -> None:
-        "Test dumpintofile and loadfromfile round trip."
+    def test_dumpintofile_and_loadfromfile_round_trip(self: Self, /) -> None:
+        """Test dumpintofile and loadfromfile round trip."""
         loaded: TOMLDict
         original: TOMLDict
-        tmpdir: str
         path: str
+        tmpdir: str
         original = TOMLDict({"name": "file", "values": [3, 4]})
 
         with tempfile.TemporaryDirectory() as tmpdir:

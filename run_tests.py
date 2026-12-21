@@ -8,10 +8,10 @@ import unittest
 
 
 def main() -> unittest.TextTestResult:
-    "Run discovered tests via unittest and return the TextTestResult."
+    """Run discovered tests via unittest and return the TextTestResult."""
     loader: unittest.TestLoader
-    suite: unittest.TestSuite
     runner: unittest.TextTestRunner
+    suite: unittest.TestSuite
     loader = unittest.TestLoader()
     suite = loader.discover("tests")
     runner = unittest.TextTestRunner(verbosity=2)
