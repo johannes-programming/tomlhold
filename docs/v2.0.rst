@@ -31,7 +31,6 @@ This subclass of ``datahold.HoldDict[str, Any]`` represents TOML tables.
 
 This property represents the ``TOMLDict``.
 
-
 ``dump(stream: Any, /, **kwargs: Any) -> None``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
