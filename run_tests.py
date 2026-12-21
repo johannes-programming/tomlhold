@@ -9,12 +9,12 @@ import unittest
 
 
 def main() -> int:
-    """Exit with the test-suite status."""
+    """Execute CLI for the testing."""
     return int(not test().wasSuccessful())
 
 
 def test() -> unittest.TextTestResult:
-    """Run the discovered unit tests."""
+    """Execute the tests."""
     loader: unittest.TestLoader
     runner: unittest.TextTestRunner
     suite: unittest.TestSuite
