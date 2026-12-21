@@ -11,6 +11,25 @@ from decimal import Decimal
 from typing import Any
 
 
+def gendict(
+    data: Any, /, *, dump: bool = False
+) -> abc.Generator[tuple[str, Any], None, None]:
+    """Generate string-keyed items from mapping data for TOML."""
+    x: abc.Hashable
+    y: Any
+    for x, y in dict(data).items():
+        yield str(x), getvalue(y, dump=dump)
+
+
+def genlist(
+    data: abc.Iterable[Any], /, *, dump: bool = False
+) -> abc.Generator[Any, None, None]:
+    """Generate processed items from iterable data for TOML."""
+    x: Any
+    for x in data:
+        yield getvalue(x, dump=dump)
+
+
 def getdatetime(value: datetime, /) -> datetime:
     """Return a plain datetime, converting sub-minute offsets to UTC."""
     offset: timedelta | None
@@ -32,24 +51,11 @@ def getdatetime(value: datetime, /) -> datetime:
     )
 
 
-def gendict(
-    data: Any, /, *, dump: bool = False
-) -> abc.Generator[tuple[str, Any], None, None]:
-    """Generate string-keyed items from mapping data for TOML."""
-    x: abc.Hashable
-    y: Any
-    for x, y in dict(data).items():
-        yield str(x), getvalue(y, dump=dump)
-
-
-def genlist(
-    data: abc.Iterable[Any], /, *, dump: bool = False
-) -> abc.Generator[Any, None, None]:
-    """Generate processed items from iterable data for TOML."""
-    x: Any
-    for x in data:
-        yield getvalue(x, dump=dump)
-
+def getstr(value: object, /) -> str:
+    ans:str
+    ans=str(value)
+    ans.encode("utf-8")
+    return ans
 
 def getvalue(value: Any, /, *, dump: bool = False) -> Any:
     """Return a TOML value."""
@@ -67,9 +73,7 @@ def getvalue(value: Any, /, *, dump: bool = False) -> Any:
 
         return TOMLDict(value)
     if isinstance(value, str):
-        str_ans = str(value)
-        str_ans.encode("utf-8")
-        return str_ans
+        return getstr(value)
     if isinstance(value, abc.Sequence):
         if dump:
             return list(genlist(value, dump=dump))
