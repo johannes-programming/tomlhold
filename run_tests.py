@@ -1,14 +1,20 @@
-"""Run the unit tests for the tomlhold package."""
+"""Test the package."""
 
 from __future__ import annotations
 
-__all__: list[str] = ["main"]
+__all__: list[str] = ["main", "run"]
 
+import sys
 import unittest
 
 
-def main() -> unittest.TextTestResult:
-    """Run discovered tests via unittest and return the TextTestResult."""
+def main() -> int:
+    """Exit with the test-suite status."""
+    return int(not run().wasSuccessful())
+
+
+def run() -> unittest.TextTestResult:
+    """Run the discovered unit tests."""
     loader: unittest.TestLoader
     runner: unittest.TextTestRunner
     suite: unittest.TestSuite
@@ -19,4 +25,4 @@ def main() -> unittest.TextTestResult:
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
