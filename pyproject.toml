@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "tomlhold"
-version = "2.1.0.dev2"
+version = "2.1.0"
 description = "This project provides holders for TOML data."
 readme.content-type = "text/x-rst"
 readme.file = "README.rst"
