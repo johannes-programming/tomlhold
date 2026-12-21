@@ -7,7 +7,7 @@ __all__: list[str] = ["TOMLDict"]
 import io
 import tomllib
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any, Self
+from typing import TYPE_CHECKING, Any, Self, TypeVar, overload
 
 import datahold
 import tomli_w
@@ -26,6 +26,7 @@ if TYPE_CHECKING:
         "Data",
         SupportsKeysAndGetitem[object, Any] | abc.Iterable[tuple[object, Any]],
     )
+    Default = TypeVar("Default")
 
 
 class TOMLDict(datahold.HoldDict[str, Any]):
@@ -79,3 +80,25 @@ class TOMLDict(datahold.HoldDict[str, Any]):
     def loads(cls: type[Self], string: str, /) -> Self:
         """Load data from a string."""
         return cls(tomllib.loads(string, parse_float=Decimal))
+
+    @overload
+    def setdefault(self: Self, key: object, default: None = None, /) -> Any:
+        """Set default."""
+
+    @overload
+    def setdefault(self: Self, key: object, default: Any, /) -> Any:
+        """Set default."""
+
+    def setdefault(self: Self, key: object, default: Any = None, /) -> Any:
+        """Set default."""
+        data: dict[str, Any]
+        x: str
+        x = str(key)
+        try:
+            return self[x]
+        except KeyError:
+            pass
+        data = self.data
+        data[x] = default
+        self.data = data
+        return self[x]

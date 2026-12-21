@@ -52,10 +52,11 @@ def getdatetime(value: datetime, /) -> datetime:
 
 
 def getstr(value: object, /) -> str:
-    ans:str
-    ans=str(value)
+    ans: str
+    ans = str(value)
     ans.encode("utf-8")
     return ans
+
 
 def getvalue(value: Any, /, *, dump: bool = False) -> Any:
     """Return a TOML value."""
