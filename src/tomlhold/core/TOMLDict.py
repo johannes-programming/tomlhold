@@ -83,14 +83,11 @@ class TOMLDict(datahold.HoldDict[str, Any]):
 
     def setdefault(self: Self, key: object, default: Any = None, /) -> Any:
         """Set default."""
-        data: dict[str, Any]
         x: str
         x = str(key)
         try:
             return self[x]
         except KeyError:
             pass
-        data = dict(self)
-        data[x] = default
-        self.data = data
+        self[x] = default
         return self[x]
